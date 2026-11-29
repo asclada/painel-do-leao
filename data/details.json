@@ -12890,6 +12890,46 @@
       }
     }
   },
+  "po-fortaleza--criciuma": {
+    "goals": [
+      {
+        "extra": null,
+        "minute": 27,
+        "ownGoal": false,
+        "penalty": false,
+        "period": 1,
+        "teamId": "fortaleza"
+      },
+      {
+        "extra": 4,
+        "minute": 45,
+        "ownGoal": false,
+        "penalty": false,
+        "period": 1,
+        "teamId": "fortaleza"
+      }
+    ],
+    "goalsComplete": true,
+    "matchId": "po-fortaleza--criciuma",
+    "stats": {
+      "criciuma": {
+        "corners": 8,
+        "possession": 57.3,
+        "red": 0,
+        "shots": 12,
+        "shotsOnTarget": 1,
+        "yellow": 1
+      },
+      "fortaleza": {
+        "corners": 2,
+        "possession": 42.7,
+        "red": 0,
+        "shots": 15,
+        "shotsOnTarget": 5,
+        "yellow": 1
+      }
+    }
+  },
   "po-vila-nova--atletico-go": {
     "goals": [
       {

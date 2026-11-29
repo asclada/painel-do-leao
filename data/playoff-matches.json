@@ -42,17 +42,17 @@
     "venue": "Estádio Onésio Brasileiro Alvarenga"
   },
   {
-    "awayGoals": null,
+    "awayGoals": 0,
     "awayId": "criciuma",
     "city": "Fortaleza",
-    "homeGoals": null,
+    "homeGoals": 2,
     "homeId": "fortaleza",
-    "htAwayGoals": null,
-    "htHomeGoals": null,
+    "htAwayGoals": 0,
+    "htHomeGoals": 2,
     "id": "po-fortaleza--criciuma",
     "kickoffUtc": "2026-11-28T23:00Z",
     "source": "espn",
-    "status": "scheduled",
+    "status": "finished",
     "venue": "Arena Castelão"
   }
 ]

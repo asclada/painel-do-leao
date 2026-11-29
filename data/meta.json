@@ -1,7 +1,7 @@
 {
   "dataStatus": {
     "delayed": false,
-    "lastSuccessAt": "2026-11-28T14:00:24Z"
+    "lastSuccessAt": "2026-11-29T01:30:25Z"
   },
   "fortalezaId": "fortaleza",
   "hasGoalMinutes": true,
@@ -9,6 +9,6 @@
   "lastCompletedRound": 38,
   "provider": "espn",
   "season": 2026,
-  "seasonState": "playoffs",
-  "updatedAt": "2026-11-28T01:30:26Z"
+  "seasonState": "finished",
+  "updatedAt": "2026-11-29T01:30:25Z"
 }
