@@ -1,3 +1,4 @@
+import { AccessBanner } from "@/components/AccessBanner";
 import { CampaignStats } from "@/components/campaign/CampaignStats";
 import { ChanceHistory, chanceHeadline } from "@/components/chance/ChanceHistory";
 import { RoundContent } from "@/components/content/RoundContent";
@@ -59,6 +60,7 @@ export default function Home() {
     <>
       <Header name={SITE_NAME} updatedAt={meta.updatedAt} nav={playoffMode && playoffs?.focus ? NAV_PLAYOFFS : NAV_REGULAR} />
       <DataStatusBanner />
+      <AccessBanner />
       <main>
         <PixelPitch celebrate={celebrate} />
         <Hero />
