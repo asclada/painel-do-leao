@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ShareButton } from "@/components/share/ShareButton";
+import { promotion } from "@/lib/access";
 import { chanceChange, changeText } from "@/lib/chance";
 import { accessChances } from "@/lib/clinch";
 import { curiosityOfTheRound } from "@/lib/curiosities";
@@ -57,7 +58,17 @@ function nextMatchItem(): Item | null {
 function playoffItems(): Item[] {
   if (!focus) return [];
   const opp = teamById[focus.opponentId];
-  const items: Item[] = [
+  const items: Item[] = [];
+  if (promotion()) {
+    items.push({
+      key: "de-volta",
+      title: "De volta à Série A",
+      image: "/api/card/de-volta",
+      fileName: "fortaleza-de-volta-a-serie-a.png",
+      text: `O Fortaleza está de volta à Série A! A campanha toda em números, no ${SITE_NAME}:`,
+    });
+  }
+  items.push(
     {
       key: "acesso",
       title: "Chance de subir",
@@ -65,7 +76,7 @@ function playoffItems(): Item[] {
       fileName: "fortaleza-chance-de-subir.png",
       text: `Chance de o Fortaleza subir para a Série A passando pelo ${opp.name}, segundo o ${SITE_NAME}: ${advanceLabel(focus.pAdvance)}.`,
     },
-  ];
+  );
   const first = focusTie?.legs.find((l) => l.leg === 1);
   if (playoffs?.state === "between_legs" && first && legForFocus(first)) {
     items.push({

@@ -17,6 +17,7 @@ import { type PalpiteGame, scoreGuess, verdictText } from "@/lib/palpite";
 import { situation } from "@/lib/situation";
 import { LAST_REGULAR_ROUND, type LegScore, legName, roundLabel, tieOutcome } from "@/lib/playoff-rules";
 import { advanceLabel, focus, focusTie, legForFocus, legScoreLine, rulePhrase } from "@/lib/playoffs";
+import type { Promotion } from "@/lib/access";
 
 export const STORY = { width: 1080, height: 1920 } as const;
 
@@ -878,6 +879,159 @@ function PlayoffOgCard() {
           <div style={{ fontFamily: "Bebas", fontSize: 190, lineHeight: 0.85, color: C.win }}>{advanceLabel(focus.pAdvance)}</div>
         </div>
       </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Acesso confirmado
+
+/** Troféu (desenho do ícone Trophy do lucide) em SVG puro: o Satori não monta os componentes do lucide-react. */
+function TrophyIcon({ size, color }: { size: number; color: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+      <path d="M4 22h16" />
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+    </svg>
+  );
+}
+
+/** Listras tricolores inclinadas, como as do canto da faixa do site. */
+function SlantedStripes({ top, left, opacity }: { top: number; left: number; opacity: number }) {
+  const colors = [C.red, C.white, C.blue];
+  return (
+    <div style={{ position: "absolute", top, left, display: "flex", gap: 34, opacity, transform: "rotate(30deg)" }}>
+      {[0, 1, 2, 3].flatMap((g) =>
+        colors.map((c, i) => <div key={`${g}-${i}`} style={{ width: 30, height: 1500, background: c, marginRight: i === 2 ? 50 : 0 }} />),
+      )}
+    </div>
+  );
+}
+
+const GOLD = "#facc15";
+
+/**
+ * "O Leão está de volta à Série A!" (1080×1920): o mesmo visual da faixa do topo (components/AccessBanner.tsx), para
+ * o botão "Compartilhar" dela. Textos de lib/access.ts.
+ */
+export function PromotionCard({ crest, p }: { crest: string | null; p: Promotion }) {
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        position: "relative",
+        overflow: "hidden",
+        color: C.white,
+        fontFamily: "Inter",
+        background: [
+          "radial-gradient(900px 700px at 0% 0%, rgba(225,29,46,0.45), transparent 70%)",
+          "radial-gradient(900px 700px at 100% 100%, rgba(250,204,21,0.16), transparent 70%)",
+          "linear-gradient(160deg, #0b1a45 0%, #1d4ed8 55%, #12307f 100%)",
+        ].join(", "),
+      }}
+    >
+      <SlantedStripes top={-300} left={760} opacity={0.14} />
+      <SlantedStripes top={1150} left={-420} opacity={0.1} />
+
+      <Tricolor height={18} />
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "64px 80px 0" }}>
+        <div style={{ fontFamily: "Bebas", fontSize: 60, letterSpacing: 1 }}>{SITE_NAME}</div>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, justifyContent: "center", padding: "0 70px" }}>
+        <div style={{ display: "flex", position: "relative", width: 296, height: 360 }}>
+          {crest ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={crest} width={296} height={360} alt="" />
+          ) : (
+            <div style={{ display: "flex" }} />
+          )}
+          <div
+            style={{
+              position: "absolute",
+              right: -46,
+              bottom: -14,
+              width: 128,
+              height: 128,
+              borderRadius: 128,
+              background: GOLD,
+              border: `8px solid ${C.bg}`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <TrophyIcon size={64} color={C.bg} />
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 16,
+            marginTop: 64,
+            padding: "14px 30px",
+            borderRadius: 999,
+            background: "rgba(255,255,255,0.12)",
+            border: "2px solid rgba(255,255,255,0.28)",
+            fontSize: 34,
+            fontWeight: 700,
+            letterSpacing: 3,
+          }}
+        >
+          <div style={{ width: 16, height: 16, borderRadius: 16, background: GOLD }} />
+          {`ACESSO CONFIRMADO · SÉRIE A ${p.nextSeason}`}
+        </div>
+
+        <div
+          style={{
+            fontFamily: "Bebas",
+            fontSize: 196,
+            lineHeight: 0.92,
+            letterSpacing: 2,
+            textAlign: "center",
+            marginTop: 40,
+            textShadow: "0 8px 30px rgba(0,0,0,0.35)",
+          }}
+        >
+          O Leão está de volta à Série A!
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            width: "100%",
+            marginTop: 56,
+            padding: "34px 40px",
+            borderRadius: 36,
+            background: "rgba(8,18,48,0.45)",
+            border: "2px solid rgba(255,255,255,0.18)",
+            gap: 12,
+          }}
+        >
+          {p.legs.map((l) => (
+            <div key={l} style={{ fontSize: 40, color: "rgba(255,255,255,0.88)" }}>
+              {l}
+            </div>
+          ))}
+          <div style={{ fontSize: 39, fontWeight: 800, textAlign: "center", marginTop: p.legs.length ? 10 : 0 }}>{p.headline}</div>
+        </div>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "0 80px 56px" }}>
+        <div style={{ fontSize: 34, color: "rgba(255,255,255,0.75)" }}>A campanha toda em números em</div>
+        <div style={{ fontSize: 46, fontWeight: 800, marginTop: 6 }}>{SITE_HOST}</div>
+      </div>
+      <Tricolor height={18} />
     </div>
   );
 }
